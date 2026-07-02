@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerte SOC/NOC - Saturation Disque</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #0f172a;">
+
+    <!-- 1. TABLEAU PRINCIPAL (Fond sombre et centrage) -->
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #0f172a; padding: 20px 0;">
+        <tr>
+            <td align="center">
+                
+                <!-- 2. SOUS-TABLEAU CONTENEUR (Limité à 600px pour éviter le scroll mobile) -->
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 600px; background-color: #1e293b; border-collapse: collapse; font-family: Arial, sans-serif;">
+                    
+                    <!-- 3. BANDEAU ROUGE CRITIQUE (Code couleur SecOps) -->
+                    <tr>
+                        <td align="center" style="background-color: #dc2626; padding: 20px; color: #ffffff;">
+                            <h1 style="margin: 0; font-size: 24px; text-transform: uppercase; letter-spacing: 2px;">Alerte Critique</h1>
+                        </td>
+                    </tr>
+
+                    <!-- 4. CORPS DU MESSAGE ET VARIABLES SYSTÈMES -->
+                    <tr>
+                        <td style="padding: 30px 20px; color: #f8fafc;">
+                            <p style="margin: 0 0 20px 0; font-size: 16px; line-height: 1.5;">
+                                Bonjour l'équipe d'astreinte,<br><br>
+                                Le système de supervision a détecté une anomalie critique nécessitant une intervention immédiate pour éviter un arrêt des services de base de données.
+                            </p>
+
+                            <!-- Zone des données techniques (Résilience textuelle avec police monospace) -->
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #020617; border-radius: 5px;">
+                                <tr>
+                                    <td style="padding: 15px; font-family: 'Courier New', Courier, monospace; font-size: 14px; color: #cbd5e1; line-height: 1.6;">
+                                        <strong style="color: #ef4444;">[INCIDENT DÉTECTÉ]</strong> Saturation de l'espace disque<br><br>
+                                        <strong>Serveur :</strong> SRV-DB-PROD-01<br>
+                                        <strong>Adresse IP :</strong> 10.50.2.14<br>
+                                        <strong>Partition :</strong> /dev/sda3<br>
+                                        <strong>Niveau de saturation :</strong> <span style="color: #dc2626; font-weight: bold;">96%</span>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin: 20px 0 0 0; font-size: 14px; color: #94a3b8;">
+                                Veuillez purger les logs ou étendre le volume logique (LVM) avant la saturation totale.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- 5. BOUTON DE REMÉDIATION (CTA cliquable sur tactile) -->
+                    <tr>
+                        <td align="center" style="padding: 0 20px 40px 20px;">
+                            <!-- Le bouton est lui-même un petit tableau pour garantir l'affichage du fond coloré -->
+                            <table border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td align="center" style="background-color: #2563eb; border-radius: 5px;">
+                                        <a href="https://console-ssh.infratech.local" target="_blank" style="display: inline-block; padding: 15px 30px; font-family: Arial, sans-serif; font-size: 16px; color: #ffffff; text-decoration: none; font-weight: bold;">
+                                            Accéder à la console SSH
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- PIED DE PAGE -->
+                    <tr>
+                        <td align="center" style="padding: 15px; background-color: #0f172a; color: #64748b; font-size: 12px;">
+                            Cet e-mail est généré automatiquement par le système de supervision NOC.<br>
+                            Ne pas répondre à cette adresse.
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
